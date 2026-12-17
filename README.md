@@ -1,4 +1,3 @@
-
 <div align="center">
 
 <picture>
@@ -7,7 +6,6 @@
   <img src="./assets/terminal-dark.svg" alt="Gabriel Alves — Terminal Neofetch" width="100%" />
 </picture>
 
-
 <br />
 
 > [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/gabrielhdsalves/)
@@ -15,33 +13,24 @@
 > [![Formação](https://img.shields.io/badge/UNIFEI-Ciência_da_Computação-1f6feb?style=flat-square&logo=academia&logoColor=white)](https://unifei.edu.br/)
 > [![Update Profile Terminal SVG](https://github.com/gabrielhdsalves/gabrielhdsalves/actions/workflows/update-profile.yml/badge.svg)](https://github.com/gabrielhdsalves/gabrielhdsalves/actions/workflows/update-profile.yml)
 
-
 </div>
-
 
 ---
 
-
 ### Sobre
-
 
 Sou **Bacharel em Ciência da Computação** pela **Universidade Federal de Itajubá (UNIFEI)**, atuando em **Engenharia de Software Full-Stack**, **Desenvolvimento Mobile**, **Game Dev** e **Cibersegurança**.
 
-
 Combino base sólida em fundamentos de computação (algoritmos, estruturas de dados, compiladores e redes) com tecnologias modernas de desenvolvimento e mentalidade voltada à segurança para construir sistemas resilientes, escaláveis e fáceis de manter.
-
 
 - **Engenharia Full-Stack & Mobile:** Aplicações web e multiplataforma com TypeScript, React, Next.js, React Native e Node.js.
 - **Infraestrutura & Automação:** Containerização com Docker, bancos relacionais (PostgreSQL e MySQL) e pipelines CI/CD com GitHub Actions.
 - **Segurança Ofensiva & CTFs:** Prática contínua em Capture The Flag envolvendo exploração web, análise de tráfego de rede, engenharia reversa e criptografia.
 - **Sistemas & Game Dev:** Programação de baixo nível em C, desenvolvimento em C# / Unity.
 
-
 ---
 
-
 ### Stack Tecnológica
-
 
 | Domínio                     | Tecnologias & Ferramentas                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | :-------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -51,16 +40,15 @@ Combino base sólida em fundamentos de computação (algoritmos, estruturas de d
 | **Segurança & Sistemas**    | ![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black) ![Kali Linux](https://img.shields.io/badge/Kali_Linux-557C94?style=flat-square&logo=kalilinux&logoColor=white) ![Burp Suite](https://img.shields.io/badge/Burp_Suite-FF6633?style=flat-square&logo=burpsuite&logoColor=white) ![Wireshark](https://img.shields.io/badge/Wireshark-1679A7?style=flat-square&logo=wireshark&logoColor=white)                                                                                                                                                                                                                                                                                                             |
 | **Game Dev & Documentação** | ![Unity](https://img.shields.io/badge/Unity-000000?style=flat-square&logo=unity&logoColor=white) ![LaTeX](https://img.shields.io/badge/LaTeX-008080?style=flat-square&logo=latex&logoColor=white)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 
-
 ### Projetos em Destaque
 
-| Projeto | Descrição Técnica | Stack Principal |
-| :--- | :--- | :--- |
-| [**IoT Weather Monitoring**](https://github.com/gabrielhdsalves/IoT_System_for_Weather_Monitoring) | Sistema de monitoramento climático IoT integrando coleta de sensores, backend e ambiente containerizado. | `TypeScript` `Python` `C++` `Docker` |
-| [**Lexical Analyzer (Flex)**](https://github.com/gabrielhdsalves/Lexical-Analyzer-in-Flex-Token-Identification) | Analisador léxico desenvolvido em Lex/Flex para processamento de texto e classificação formal de tokens. | `Lex / Flex` `Compiladores` |
-| [**Delivery App Mobile**](https://github.com/gabrielhdsalves/Delivery-App-Mobile) | Aplicação mobile multiplataforma de delivery estruturada com foco em componentização e experiência do usuário. | `TypeScript` `React Native` |
-| [**Árvores AVL & Rubro-Negra**](https://github.com/gabrielhdsalves/ArvoreAVLeRN) | Implementação em baixo nível de estruturas auto-balanceáveis (AVL e Red-Black) e análise de desempenho. | `C` `Estruturas de Dados` |
-| [**GoalLegends**](https://github.com/gabrielhdsalves/GoalLegends) | Desenvolvimento de jogo na engine Unity combinando lógica em C# e shaders gráficos customizados. | `Unity` `C#` `ShaderLab / HLSL` |
+| Projeto                                                                                                         | Descrição Técnica                                                                                              | Stack Principal                      |
+| :-------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------- | :----------------------------------- |
+| [**IoT Weather Monitoring**](https://github.com/gabrielhdsalves/IoT_System_for_Weather_Monitoring)              | Sistema de monitoramento climático IoT integrando coleta de sensores, backend e ambiente containerizado.       | `TypeScript` `Python` `C++` `Docker` |
+| [**Lexical Analyzer (Flex)**](https://github.com/gabrielhdsalves/Lexical-Analyzer-in-Flex-Token-Identification) | Analisador léxico desenvolvido em Lex/Flex para processamento de texto e classificação formal de tokens.       | `Lex / Flex` `Compiladores`          |
+| [**Delivery App Mobile**](https://github.com/gabrielhdsalves/Delivery-App-Mobile)                               | Aplicação mobile multiplataforma de delivery estruturada com foco em componentização e experiência do usuário. | `TypeScript` `React Native`          |
+| [**Árvores AVL & Rubro-Negra**](https://github.com/gabrielhdsalves/ArvoreAVLeRN)                                | Implementação em baixo nível de estruturas auto-balanceáveis (AVL e Red-Black) e análise de desempenho.        | `C` `Estruturas de Dados`            |
+| [**GoalLegends**](https://github.com/gabrielhdsalves/GoalLegends)                                               | Desenvolvimento de jogo na engine Unity combinando lógica em C# e shaders gráficos customizados.               | `Unity` `C#`                         |
 
 ---
 

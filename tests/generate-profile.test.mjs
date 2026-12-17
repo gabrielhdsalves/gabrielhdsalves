@@ -2,10 +2,12 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   aggregateLanguages,
+  buildYearlyContributionsQuery,
   escapeXml,
   formatNumber,
   formatUtcTimestamp,
   renderTerminalSvg,
+  sumYearlyContributions,
 } from "../scripts/generate-profile.mjs";
 
 test("escapeXml escapa todas as entidades reservadas de XML", () => {
@@ -84,7 +86,7 @@ test("renderTerminalSvg gera SVGs válidos para temas dark e light sem undefined
     assert.ok(svg.includes("Docker"));
     assert.ok(svg.includes("Burp Suite"));
     assert.ok(svg.includes("Wireshark"));
-    assert.ok(svg.includes("Unity"));
+    assert.ok(svg.includes("Unity, C#"));
     assert.ok(svg.includes("342"));
     assert.ok(svg.includes("TypeScript 60.0%"));
     assert.ok(svg.includes("17/12/2026 18:30 UTC"));
@@ -106,4 +108,23 @@ test("renderTerminalSvg rejeita tema desconhecido", () => {
       }),
     /Unsupported theme/
   );
+});
+
+test("buildYearlyContributionsQuery gera aliases válidos e ignora anos inválidos/duplicados", () => {
+  const query = buildYearlyContributionsQuery([2024, 2026, 2024, 1999, "2025", Number.NaN]);
+  assert.ok(query.includes('y2026: contributionsCollection(from: "2026-01-01T00:00:00Z", to: "2026-12-31T23:59:59Z")'));
+  assert.ok(query.includes('y2024: contributionsCollection(from: "2024-01-01T00:00:00Z", to: "2024-12-31T23:59:59Z")'));
+  assert.ok(!query.includes("y1999"));
+  assert.ok(!query.includes("y2025"));
+});
+
+test("sumYearlyContributions soma todos os anos corretamente e tolera nós ausentes", () => {
+  const mockUserNode = {
+    y2026: { contributionCalendar: { totalContributions: 120 } },
+    y2025: { contributionCalendar: { totalContributions: 215 } },
+    y2024: { contributionCalendar: { totalContributions: 80 } },
+  };
+
+  assert.equal(sumYearlyContributions(mockUserNode, [2026, 2025, 2024, 2023, 2026]), 415);
+  assert.equal(sumYearlyContributions(null, [2026]), 0);
 });

@@ -26,7 +26,7 @@ export const CONFIG = {
     { key: "Web/Mobile", value: "React, Next.js, React Native, Node.js, Tailwind" },
     { key: "Dados/Infra", value: "PostgreSQL, MySQL, Docker, Git, GitHub Actions" },
     { key: "Segurança", value: "Kali Linux, Burp Suite, Wireshark, CTFs" },
-    { key: "Game Dev", value: "Unity, C#, Shaders (HLSL / ShaderLab)" },
+    { key: "Game Dev", value: "Unity, C#" },
   ],
   maxLanguages: 5,
   excludedLanguages: new Set(["HTML", "CSS", "SCSS"]),
@@ -214,16 +214,95 @@ export function aggregateLanguages(languageBytes, options = {}) {
 }
 
 /**
- * Busca estatísticas reais via GitHub GraphQL API (usado no GitHub Actions com GITHUB_TOKEN).
+ * Monta uma única query GraphQL em lote (aliases yYYYY) para somar contribuições
+ * de todos os anos disponíveis na conta sem disparar N requisições separadas.
+ * @param {number[]} years
+ * @returns {string}
+ */
+export function buildYearlyContributionsQuery(years) {
+  const validYears = [...new Set(years)]
+    .filter((year) => Number.isInteger(year) && year >= 2008 && year <= 2100)
+    .sort((a, b) => b - a);
+
+  const fields = validYears
+    .map(
+      (year) =>
+        `y${year}: contributionsCollection(from: "${year}-01-01T00:00:00Z", to: "${year}-12-31T23:59:59Z") { contributionCalendar { totalContributions } }`
+    )
+    .join("\n        ");
+
+  return `
+    query($login: String!) {
+      user(login: $login) {
+        ${fields}
+      }
+    }
+  `;
+}
+
+/**
+ * Soma o total de contribuições retornado pelos aliases yYYYY da query em lote.
+ * @param {Record<string, any>} userNode
+ * @param {number[]} years
+ * @returns {number}
+ */
+export function sumYearlyContributions(userNode, years) {
+  if (!userNode || !Array.isArray(years)) return 0;
+  return [...new Set(years)].reduce((total, year) => {
+    const count = userNode[`y${year}`]?.contributionCalendar?.totalContributions;
+    return total + (Number.isFinite(count) ? count : 0);
+  }, 0);
+}
+
+/**
+ * Executa uma consulta GraphQL autenticada na API oficial do GitHub.
+ * @param {string} query
+ * @param {Record<string, unknown>} variables
+ * @param {string} token
+ * @param {string} username
+ */
+async function executeGraphQL(query, variables, token, username) {
+  const response = await fetch("https://api.github.com/graphql", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+      "User-Agent": `${username}-profile-generator`,
+    },
+    body: JSON.stringify({ query, variables }),
+  });
+
+  if (!response.ok) {
+    throw new Error(`GitHub GraphQL API returned ${response.status}`);
+  }
+
+  const payload = await response.json();
+  if (payload.errors?.length) {
+    throw new Error(`GitHub GraphQL errors: ${payload.errors.map((e) => e.message).join("; ")}`);
+  }
+
+  return payload.data;
+}
+
+/**
+ * Busca estatísticas reais via GitHub GraphQL API (usado no GitHub Actions).
+ * - Sem filtro `privacy: PUBLIC`: com GITHUB_TOKEN retorna dados públicos; com PROFILE_TOKEN (PAT)
+ *   inclui automaticamente repositórios privados e linguagens deles, sem expor nomes ou código.
+ * - Soma todos os anos de `contributionYears` (incluindo contribuições privadas se habilitado no perfil).
  * @param {string} username
  * @param {string} token
  */
 export async function fetchGitHubStatsGraphQL(username, token) {
-  const query = `
+  const overviewQuery = `
     query($login: String!) {
       user(login: $login) {
         followers { totalCount }
-        repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
+        repositories(
+          first: 100
+          ownerAffiliations: [OWNER, COLLABORATOR, ORGANIZATION_MEMBER]
+          isFork: false
+          orderBy: { field: PUSHED_AT, direction: DESC }
+        ) {
           totalCount
           nodes {
             stargazerCount
@@ -236,6 +315,7 @@ export async function fetchGitHubStatsGraphQL(username, token) {
           }
         }
         contributionsCollection {
+          contributionYears
           totalCommitContributions
           restrictedContributionsCount
           contributionCalendar {
@@ -246,26 +326,8 @@ export async function fetchGitHubStatsGraphQL(username, token) {
     }
   `;
 
-  const response = await fetch("https://api.github.com/graphql", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${token}`,
-      "Content-Type": "application/json",
-      "User-Agent": `${username}-profile-generator`,
-    },
-    body: JSON.stringify({ query, variables: { login: username } }),
-  });
-
-  if (!response.ok) {
-    throw new Error(`GitHub GraphQL API returned ${response.status}`);
-  }
-
-  const payload = await response.json();
-  if (payload.errors?.length) {
-    throw new Error(`GitHub GraphQL errors: ${payload.errors.map((e) => e.message).join("; ")}`);
-  }
-
-  const user = payload.data?.user;
+  const overviewData = await executeGraphQL(overviewQuery, { login: username }, token, username);
+  const user = overviewData?.user;
   if (!user) {
     throw new Error(`GitHub user '${username}' not found in GraphQL response`);
   }
@@ -284,10 +346,26 @@ export async function fetchGitHubStatsGraphQL(username, token) {
     }
   }
 
-  const totalContributions =
+  const fallbackContributions =
     user.contributionsCollection?.contributionCalendar?.totalContributions ??
     (user.contributionsCollection?.totalCommitContributions ?? 0) +
       (user.contributionsCollection?.restrictedContributionsCount ?? 0);
+
+  let totalContributions = fallbackContributions;
+  const contributionYears = user.contributionsCollection?.contributionYears ?? [];
+
+  if (contributionYears.length > 0) {
+    try {
+      const yearlyQuery = buildYearlyContributionsQuery(contributionYears);
+      const yearlyData = await executeGraphQL(yearlyQuery, { login: username }, token, username);
+      const summed = sumYearlyContributions(yearlyData?.user, contributionYears);
+      if (summed > 0) {
+        totalContributions = summed;
+      }
+    } catch {
+      // Mantém fallback dos últimos 12 meses caso a consulta histórica falhe.
+    }
+  }
 
   return {
     publicRepos: user.repositories?.totalCount ?? repos.length,

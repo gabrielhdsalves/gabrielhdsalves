@@ -37,7 +37,9 @@ jobs:
 
       - name: Generate Dark & Light Terminal SVGs
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Usa PROFILE_TOKEN (opcional, PAT com escopos repo + read:user) para contabilizar
+          # também repos fechados e suas linguagens; sem ele, faz fallback seguro para GITHUB_TOKEN.
+          GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
           GITHUB_USERNAME: ${{ github.repository_owner }}
         run: node scripts/generate-profile.mjs
 
