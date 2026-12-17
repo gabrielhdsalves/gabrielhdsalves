@@ -124,8 +124,8 @@
     <text x="338" y="307" fill="#8b949e" class="mono metric-label">REPOSITÓRIOS</text>
     <text x="338" y="327" fill="#58a6ff" class="mono metric-value">12</text>
     <rect x="461" y="290" width="125" height="46" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1" />
-    <text x="473" y="307" fill="#8b949e" class="mono metric-label">COMMITS</text>
-    <text x="473" y="327" fill="#3fb950" class="mono metric-value">295</text>
+    <text x="473" y="307" fill="#8b949e" class="mono metric-label">CONTRIBUIÇÕES</text>
+    <text x="473" y="327" fill="#3fb950" class="mono metric-value">1.330</text>
     <rect x="596" y="290" width="125" height="46" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1" />
     <text x="608" y="307" fill="#8b949e" class="mono metric-label">ESTRELAS</text>
     <text x="608" y="327" fill="#d2a8ff" class="mono metric-value">2</text>
@@ -134,25 +134,25 @@
     <text x="743" y="327" fill="#58a6ff" class="mono metric-value">12</text>
     <rect x="326" y="348" width="530" height="8" rx="4" fill="#21262d" />
     <g clip-path="url(#lang-bar-clip)">
-      <rect x="326" y="348" width="174" height="8" fill="#8b5cf6" />
-      <rect x="500" y="348" width="172" height="8" fill="#3178c6" />
-      <rect x="672" y="348" width="86" height="8" fill="#5c6bc0" />
-      <rect x="758" y="348" width="63" height="8" fill="#178600" />
-      <rect x="821" y="348" width="35" height="8" fill="#8b949e" />
+      <rect x="326" y="348" width="166" height="8" fill="#8b5cf6" />
+      <rect x="492" y="348" width="164" height="8" fill="#3178c6" />
+      <rect x="656" y="348" width="82" height="8" fill="#5c6bc0" />
+      <rect x="738" y="348" width="59" height="8" fill="#178600" />
+      <rect x="797" y="348" width="59" height="8" fill="#8b949e" />
     </g>
     <circle cx="330" cy="372" r="4" fill="#8b5cf6" />
-    <text x="339" y="376" fill="#8b949e" class="mono legend">ShaderLab 32.9%</text>
+    <text x="339" y="376" fill="#8b949e" class="mono legend">ShaderLab 31.3%</text>
     <circle cx="455" cy="372" r="4" fill="#3178c6" />
-    <text x="464" y="376" fill="#8b949e" class="mono legend">TypeScript 32.5%</text>
+    <text x="464" y="376" fill="#8b949e" class="mono legend">TypeScript 30.9%</text>
     <circle cx="587" cy="372" r="4" fill="#5c6bc0" />
-    <text x="596" y="376" fill="#8b949e" class="mono legend">C 16.3%</text>
+    <text x="596" y="376" fill="#8b949e" class="mono legend">C 15.5%</text>
     <circle cx="661" cy="372" r="4" fill="#178600" />
-    <text x="670" y="376" fill="#8b949e" class="mono legend">C# 11.8%</text>
+    <text x="670" y="376" fill="#8b949e" class="mono legend">C# 11.2%</text>
     <circle cx="741" cy="372" r="4" fill="#8b949e" />
-    <text x="750" y="376" fill="#8b949e" class="mono legend">Outros 6.5%</text>
+    <text x="750" y="376" fill="#8b949e" class="mono legend">Outros 11.1%</text>
   </g>
 
   <!-- Rodapé -->
   <text x="26" y="423" fill="#8b949e" class="mono footer">github.com/gabrielhdsalves</text>
-  <text x="854" y="423" text-anchor="end" fill="#8b949e" class="mono footer">Atualizado via GitHub Actions • 17/12/2026 21:31 UTC</text>
+  <text x="854" y="423" text-anchor="end" fill="#8b949e" class="mono footer">Atualizado via GitHub Actions • 17/12/2026 21:38 UTC</text>
 </svg>
