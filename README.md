@@ -52,19 +52,16 @@ Combino base sólida em fundamentos de computação (algoritmos, estruturas de d
 
 ---
 
-### Cibersegurança & Arquitetura deste Perfil
+### Cibersegurança & CTFs
 
 Participo ativamente de competições **Capture The Flag (CTF)**, explorando vetores de segurança web, inspeção de tráfego, criptografia e engenharia reversa com foco em entender vulnerabilidades na raiz para escrever software mais seguro.
 
 <details>
-<summary><strong>Detalhes técnicos: arsenal de AppSec e automação deste README</strong></summary>
+<summary><strong>Detalhes técnicos: arsenal de AppSec</strong></summary>
 
 <br />
 
 - **Fluxo de Segurança:** Interceptação e manipulação de requisições com **Burp Suite**, análise profunda de pacotes com **Wireshark**, automação de scripts de análise em **Python** e ambiente dedicado em **Kali Linux**.
-- **Automação do Card Terminal (CI/CD):**
-  - O card SVG no topo adapta-se automaticamente ao tema **Dark/Light** do GitHub via `<picture>` + `prefers-color-scheme`.
-  - Os dados reais (repositórios, contribuições, estrelas e distribuição de linguagens) são gerados diariamente por [`scripts/generate-profile.mjs`](./scripts/generate-profile.mjs) em **Node.js puro (zero dependências)**, validados por testes unitários em [`tests/generate-profile.test.mjs`](./tests/generate-profile.test.mjs) e sincronizados via [`.github/workflows/update-profile.yml`](./.github/workflows/update-profile.yml).
 
 </details>
 
