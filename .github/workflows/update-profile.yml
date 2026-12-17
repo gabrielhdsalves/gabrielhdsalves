@@ -1,0 +1,54 @@
+name: Update Profile Terminal SVG
+
+on:
+  schedule:
+    # Executa diariamente às 06:00 UTC (03:00 horário de Brasília)
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "scripts/generate-profile.mjs"
+      - "tests/generate-profile.test.mjs"
+      - ".github/workflows/update-profile.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-profile-svg
+  cancel-in-progress: true
+
+jobs:
+  build-profile-svg:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run unit tests
+        run: node --test
+
+      - name: Generate Dark & Light Terminal SVGs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: ${{ github.repository_owner }}
+        run: node scripts/generate-profile.mjs
+
+      - name: Commit and push updated SVGs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/terminal-dark.svg assets/terminal-light.svg
+          if git diff --cached --quiet; then
+            echo "Nenhuma alteração nos SVGs."
+            exit 0
+          fi
+          git commit -m "chore(profile): atualizar telemetria SVG do terminal"
+          git push
