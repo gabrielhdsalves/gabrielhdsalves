@@ -134,25 +134,25 @@
     <text x="743" y="327" fill="#0969da" class="mono metric-value">12</text>
     <rect x="326" y="348" width="530" height="8" rx="4" fill="#eaeef2" />
     <g clip-path="url(#lang-bar-clip)">
-      <rect x="326" y="348" width="201" height="8" fill="#3178c6" />
-      <rect x="527" y="348" width="193" height="8" fill="#8b5cf6" />
-      <rect x="720" y="348" width="48" height="8" fill="#5c6bc0" />
-      <rect x="768" y="348" width="39" height="8" fill="#178600" />
-      <rect x="807" y="348" width="49" height="8" fill="#8b949e" />
+      <rect x="326" y="348" width="206" height="8" fill="#3178c6" />
+      <rect x="532" y="348" width="191" height="8" fill="#8b5cf6" />
+      <rect x="723" y="348" width="47" height="8" fill="#5c6bc0" />
+      <rect x="770" y="348" width="39" height="8" fill="#178600" />
+      <rect x="809" y="348" width="47" height="8" fill="#8b949e" />
     </g>
     <circle cx="330" cy="372" r="4" fill="#3178c6" />
-    <text x="339" y="376" fill="#59636e" class="mono legend">TypeScript 38.0%</text>
+    <text x="339" y="376" fill="#59636e" class="mono legend">TypeScript 38.8%</text>
     <circle cx="462" cy="372" r="4" fill="#8b5cf6" />
-    <text x="471" y="376" fill="#59636e" class="mono legend">ShaderLab 36.4%</text>
+    <text x="471" y="376" fill="#59636e" class="mono legend">ShaderLab 36.0%</text>
     <circle cx="587" cy="372" r="4" fill="#5c6bc0" />
-    <text x="596" y="376" fill="#59636e" class="mono legend">C 9.0%</text>
+    <text x="596" y="376" fill="#59636e" class="mono legend">C 8.9%</text>
     <circle cx="654" cy="372" r="4" fill="#178600" />
-    <text x="663" y="376" fill="#59636e" class="mono legend">C# 7.4%</text>
+    <text x="663" y="376" fill="#59636e" class="mono legend">C# 7.3%</text>
     <circle cx="728" cy="372" r="4" fill="#8b949e" />
-    <text x="737" y="376" fill="#59636e" class="mono legend">Outros 9.2%</text>
+    <text x="737" y="376" fill="#59636e" class="mono legend">Outros 9.0%</text>
   </g>
 
   <!-- Rodapé -->
   <text x="26" y="423" fill="#59636e" class="mono footer">github.com/gabrielhdsalves</text>
-  <text x="854" y="423" text-anchor="end" fill="#59636e" class="mono footer">Atualizado via GitHub Actions • 22/12/2026 13:41 UTC</text>
+  <text x="854" y="423" text-anchor="end" fill="#59636e" class="mono footer">Atualizado via GitHub Actions • 23/12/2026 13:20 UTC</text>
 </svg>
